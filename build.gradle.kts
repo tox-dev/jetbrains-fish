@@ -78,7 +78,7 @@ dependencies {
     // ide-starter, which the IntelliJ Platform plugin adds to the UI tests, resolves releases with open advisories.
     constraints {
         listOf(
-            "at.yawk.lz4:lz4-java:1.14.1",
+            "at.yawk.lz4:lz4-java:1.15.0",
             "com.google.guava:guava:33.8.0-jre",
             "io.netty:netty-codec-compression:4.2.21.Final",
             "io.netty:netty-codec-http:4.2.21.Final",
