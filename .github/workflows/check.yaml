@@ -12,7 +12,7 @@ permissions:
 jobs:
   plugin:
     name: 🧩 JetBrains plugin check
-    uses: tox-dev/github-workflows/.github/workflows/jetbrains-plugin-check.yaml@15c2457ffbf7454a2fd61eb51cade8f11f0c251c # 6.8.7
+    uses: tox-dev/github-workflows/.github/workflows/jetbrains-plugin-check.yaml@274e22ea0ef577fc2bd0d4b9a4ac0d96e21e049d # 6.8.9
     permissions:
       contents: read
     with:
@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Set up Java
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.4.0
       - name: ☕ Set up Gradle
         uses: gradle/actions/setup-gradle@v6.4.1
       - name: 🧹 Run linter
@@ -50,7 +50,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Set up Java
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.4.0
       - name: ☕ Set up Gradle
         uses: gradle/actions/setup-gradle@v6.4.1
       - name: 🧪 Run tests with coverage
@@ -65,7 +65,7 @@ jobs:
       dry-run: true
   hooks:
     name: "🧹 Hooks under the cooldown"
-    uses: tox-dev/github-workflows/.github/workflows/cooled-hooks.yaml@b34c57a8a06e7b043c2ddd0b6b7a8a778d7aa8f7 # 6.8.5
+    uses: tox-dev/github-workflows/.github/workflows/cooled-hooks.yaml@274e22ea0ef577fc2bd0d4b9a4ac0d96e21e049d # 6.8.9
     permissions:
       contents: read
   gate:
@@ -76,6 +76,6 @@ jobs:
     permissions: {}
     steps:
       - name: 🚦 Require all needed jobs to pass
-        uses: tox-dev/github-workflows/required-checks@6.8.5
+        uses: tox-dev/github-workflows/required-checks@6.8.9
         with:
           needs: ${{ toJSON(needs) }}
