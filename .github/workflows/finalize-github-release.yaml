@@ -64,7 +64,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/notes
       - name: 🚀 Publish GitHub release
-        uses: tox-dev/github-workflows/publish-github-release@6.8.9
+        uses: tox-dev/github-workflows/publish-github-release@6.9.0
         env:
           GH_TOKEN: ${{ github.token }}
         with:
