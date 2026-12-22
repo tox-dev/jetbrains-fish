@@ -31,9 +31,9 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Set up Java
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.1
       - name: ☕ Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
       - name: 🧹 Run linter
         run: ./gradlew ktlintCheck
   test:
@@ -50,9 +50,9 @@ jobs:
         with:
           persist-credentials: false
       - name: 🧰 Set up Java
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.1
       - name: ☕ Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
       - name: 🧪 Run tests with coverage
         run: ./gradlew test koverVerify
   release:
