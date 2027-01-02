@@ -36,19 +36,19 @@ jobs:
         with:
           persist-credentials: false
       - name: 🛡️ Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.5
+        uses: github/codeql-action/init@v4.39.7
         with:
           languages: java-kotlin
           build-mode: manual
       - name: 🧰 Set up Java
-        uses: jdx/mise-action@v5.6.0
+        uses: jdx/mise-action@v5.6.1
       - name: ☕ Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
       - name: 🏗️ Compile plugin sources
         # CodeQL extracts only what the compiler actually runs on, so a cache hit leaves the database empty; the
         # extractor runs inside the Kotlin compiler and overflows the default heap.
         run: ./gradlew --console=plain --no-build-cache --rerun-tasks -Dorg.gradle.jvmargs=-Xmx4g -Pkotlin.daemon.jvmargs=-Xmx6g compileKotlin compileJava
       - name: 🛡️ Analyze
-        uses: github/codeql-action/analyze@v4.39.5
+        uses: github/codeql-action/analyze@v4.39.7
         with:
           category: "/language:java-kotlin"
